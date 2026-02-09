@@ -1,0 +1,37 @@
+name: RDP
+
+on:
+
+workflow dispatch:
+
+Jobs:
+
+secure-cdp:
+
+runs-on: windows-latest
+
+timeout-minutes: 3600
+
+steps:
+
+name: Configure Core RDP Settings
+
+run: #Enable Remote Desktop and disable Network Level Authentication (if needed)
+
+Set-ItemProperty Path 'HKLM\System\CurrentControlSet\Control\Terminal Server Name "fDeny15Connections Value -Force
+
+Set-ItemProperty Path "HKLM\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Icp
+
+-Name "UserAuthentication Value 0-Force Force
+
+Set-ItemProperty -Path 'HKLR:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Icp Name "Securitylayer Value -Force
+
+#Remove any existing rule with the same name to avoid duplication netsh advfirewall firewall delete rule name "ROP-Iailscale"
+
+#For testing, allow any incoming connection on port 3389 netsh advfirewall firewell add rule name "ROP-Taliscale"
+
+dir-in action-allow protocol-TCP localport-3389
+
+#(Optional) Restart the Remote Desktop service to ensure changes take effect
+
+Restart-
